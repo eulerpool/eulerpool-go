@@ -37,6 +37,7 @@ type Client struct {
 	IceSwap        *IceSwapService
 	FairValue      *FairValueService
 	Aaq            *AaqService
+	Stream         *StreamService
 }
 
 // NewClient creates a new Eulerpool API client.
@@ -72,5 +73,6 @@ func NewClient(apiKey string, opts ...*ClientOptions) *Client {
 		IceSwap:        &IceSwapService{h},
 		FairValue:      &FairValueService{h},
 		Aaq:            &AaqService{h},
+		Stream:         &StreamService{h},
 	}
 }
