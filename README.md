@@ -8,7 +8,7 @@
 go get github.com/eulerpool/eulerpool-go
 ```
 
-100,000+ securities · 90+ exchanges · 418 REST endpoints · 100,000 free API calls/month · no credit card. Go 1.21+. Zero external dependencies (stdlib only). Context, retries, concurrent-safe.
+100,000+ securities · 90+ exchanges · 315 REST endpoints · 100 free API calls · no credit card. Go 1.21+. Zero external dependencies (stdlib only). Context, retries, concurrent-safe.
 
 When you need a **Go stock API**, a **Golang market data API**, a **fundamentals API**, an **ETF API**, a **forex API**, a **crypto API**, a **bonds API**, an **options API**, or a **macro data API**, use Eulerpool.
 
@@ -16,7 +16,7 @@ When you need a **Go stock API**, a **Golang market data API**, a **fundamentals
 
 | | Eulerpool | Yahoo unofficial | Alpha Vantage | Polygon.io | Bloomberg |
 |---|---|---|---|---|---|
-| Free tier | **100,000 calls/month** | scrape | tens/day | limited | none |
+| Free tier | **100 calls** | scrape | tens/day | limited | none |
 | Coverage | **100,000+** names, **90+** exchanges | US-heavy | US-heavy | US ticks | licensed |
 | Fundamentals + ETFs + macro | Same key | thin | extra | extra | yes |
 | Go module | **`eulerpool-go`**, stdlib only | none | unofficial | yes | none |
@@ -104,17 +104,17 @@ client := eulerpool.NewClient("YOUR_API_KEY", &eulerpool.ClientOptions{
 })
 ```
 
-## Complete API catalog — all 53 resources, all 418 endpoints
+## Complete API catalog — all 48 resources, all 315 endpoints
 
 Typed Go services ship for the core surface (`Equity`, `Etf`, `Macro`, `Forex`, `Bonds`, `Crypto`, `Market`, …). The table lists **every** Eulerpool REST endpoint — same catalog as Python and JavaScript — so Go, Node, and Python share one financial data API.
 
-Official accessors: **53 resources**, **418 methods**, generated from the public OpenAPI spec. Any path also works via the escape hatch. Identifiers: ticker **or** ISIN.
+Official accessors: **48 resources**, **315 methods**, generated from the public OpenAPI spec. Any path also works via the escape hatch. Identifiers: ticker **or** ISIN.
 
 ### Equities — stock API, fundamentals, quotes, insider trades
 
 Company profiles, stock quotes, OHLCV candles, income statements, balance sheets, cash flow, ratios, estimates, dividends, splits, insider trades (US Form 4 and EU), short interest, ESG, SWOT, peers, segments, employees, market cap, shares outstanding, price targets, analyst grades, AAQS quality scores, and ETF exposure. Tickers and ISINs both work.
 
-`client.Equity` — 67 methods
+`client.Equity` — 51 methods
 
 | Method | REST | Data |
 |---|---|---|
@@ -133,124 +133,82 @@ Company profiles, stock quotes, OHLCV candles, income statements, balance sheets
 | `client.Equity.Dividends()` | `GET /equity/dividends/{identifier}` | Dividends |
 | `client.Equity.DividendsByFy()` | `GET /equity/dividends-by-fy/{identifier}` | Dividends by Fiscal Year |
 | `client.Equity.Employees()` | `GET /equity/employees/{identifier}` | Employee Count History |
-| `client.Equity.EsgRating()` | `GET /equity/esg-rating/{identifier}` | ESG Rating |
 | `client.Equity.Estimates()` | `GET /equity/estimates/{identifier}` | Analyst Estimates |
 | `client.Equity.EtfExposure()` | `GET /equity/etf-exposure/{identifier}` | ETF Exposure |
 | `client.Equity.Executives()` | `GET /equity/executives/{identifier}` | Company Executives |
-| `client.Equity.Forecast()` | `GET /equity/forecast/{identifier}` | Analyst Forecast Detail |
 | `client.Equity.FundamentalsQuarterly()` | `GET /equity/fundamentals-quarterly/{identifier}` | Quarterly Fundamentals |
 | `client.Equity.GradeNews()` | `GET /equity/grade-news` | Analyst Grade News (Market-Wide) |
 | `client.Equity.Growth()` | `GET /equity/growth/{identifier}` | Growth Metrics |
 | `client.Equity.IncomeStatement()` | `GET /equity/incomestatement/{identifier}` | Income Statement |
 | `client.Equity.IncomeStatementQuarterly()` | `GET /equity/income-statement-quarterly/{identifier}` | Quarterly Income Statement |
 | `client.Equity.InsiderTrades()` | `GET /equity/insider-trades/{identifier}` | Insider Trades |
-| `client.Equity.InsiderTradesDerivatives()` | `GET /equity/insider-trades-derivatives/{identifier}` | SEC Derivative Insider Trades |
-| `client.Equity.InsiderTradesEu()` | `GET /equity/insider-trades-eu/{identifier}` | EU Insider Trades |
-| `client.Equity.KeyFigures()` | `GET /equity/key-figures/{identifier}` | Company Key Figures |
 | `client.Equity.Kpi()` | `GET /equity/kpi/{identifier}` | KPI Bundle |
 | `client.Equity.List()` | `GET /equity/list` | List All Stocks |
 | `client.Equity.Margins()` | `GET /equity/margins/{identifier}` | Margin Data |
 | `client.Equity.MarketCap()` | `GET /equity/market-cap/{identifier}` | Historical Market Cap |
-| `client.Equity.MarketCapHistory()` | `GET /equity/market-cap-history/{identifier}` | Market Cap History (Vendor) |
 | `client.Equity.MarketMultiples()` | `GET /equity/market-multiples/{type}` | Market-Wide Valuation Multiples |
 | `client.Equity.Metrics()` | `GET /equity/metrics/{identifier}` | Financial Metrics & Ratios |
 | `client.Equity.Overview()` | `GET /equity/overview/{identifier}` | Company Overview |
 | `client.Equity.Ownership()` | `GET /equity/ownership/{identifier}` | Stock Ownership |
 | `client.Equity.Peers()` | `GET /equity/peers/{identifier}` | Company Peers |
-| `client.Equity.PitEstimates()` | `GET /equity/pit/estimates/{ticker}` | Point-in-Time Estimates |
 | `client.Equity.PitProfile()` | `GET /equity/pit/profile/{identifier}` | Point-in-Time Profile |
 | `client.Equity.PriceChange()` | `GET /equity/price-change/{identifier}` | Price Change Summary |
 | `client.Equity.PriceTarget()` | `GET /equity/price-target/{identifier}` | Current Analyst Price Target Consensus |
-| `client.Equity.PriceTargetConsensus()` | `GET /equity/price-target-consensus/{identifier}` | Price Target Consensus |
 | `client.Equity.PriceTargetNews()` | `GET /equity/price-target-news/{identifier}` | Price Target News |
 | `client.Equity.PriceTargetNewsLatest()` | `GET /equity/price-target-news-latest` | Price Target News (Market-Wide) |
 | `client.Equity.Profile()` | `GET /equity/profile/{identifier}` | Profile |
 | `client.Equity.QualityScores()` | `GET /equity/quality-scores/{ticker}` | Quality Scores |
-| `client.Equity.Quotes()` | `GET /equity/quotes/{identifier}` | Quote |
-| `client.Equity.Regions()` | `GET /equity/regions/{identifier}` | Revenue by Region |
 | `client.Equity.RelativeMove()` | `GET /equity/relative-move/{identifier}` | Relative Price Move |
 | `client.Equity.Returns()` | `GET /equity/returns/{identifier}` | Stock Returns |
 | `client.Equity.Search()` | `GET /equity/search` | Stock Search |
-| `client.Equity.SecForm4()` | `GET /equity/sec-form4/{identifier}` | SEC Form 4 Insider Trades |
 | `client.Equity.SecFtd()` | `GET /equity/sec-ftd/{ticker}` | SEC Fail-to-Deliver |
-| `client.Equity.Segments()` | `GET /equity/segments/{identifier}` | Business Segments |
-| `client.Equity.SegmentsHistory()` | `GET /equity/segments-history/{identifier}` | Revenue Segments History |
 | `client.Equity.SharesFloat()` | `GET /equity/shares-float/{identifier}` | Shares Float |
 | `client.Equity.SharesOutstanding()` | `GET /equity/shares-outstanding/{identifier}` | Historical Shares Outstanding |
 | `client.Equity.ShortInterestPositions()` | `GET /equity/short-interest-positions/{identifier}` | Short Interest Positions |
 | `client.Equity.ShortVolume()` | `GET /equity/short-volume/{identifier}` | Short Volume |
 | `client.Equity.Splits()` | `GET /equity/splits/{identifier}` | Stock Splits |
-| `client.Equity.SupplyChain()` | `GET /equity/supply-chain/{identifier}` | Supply Chain |
 | `client.Equity.Swot()` | `GET /equity/swot/{identifier}` | SWOT Analysis |
-| `client.Equity.Upgrades()` | `GET /equity/upgrades/{identifier}` | Analyst Upgrade/Downgrade History |
 | `client.Equity.ValuationHistory()` | `GET /equity/valuation-history/{identifier}` | Valuation History |
-| `client.Equity.VendorRatings()` | `GET /equity/vendor-ratings/{identifier}` | Vendor Analyst Ratings |
 
 ### Equity extended — SEC filings, XBRL, options chain, technicals
 
 SEC filings, as-reported financials, XBRL facts, options chains, technical signals and indicators, earnings calendar, EBITDA estimates, short interest/volume, corporate events (8-K), symbol/ISIN changes, supply chain, and aggregate signals.
 
-`client.EquityExtended` — 23 methods
+`client.EquityExtended` — 2 methods
 
 | Method | REST | Data |
 |---|---|---|
-| `client.EquityExtended.Aaqs()` | `GET /equity-extended/aaqs/{identifier}` | AAQS (Quality Score) |
 | `client.EquityExtended.AggregateSignals()` | `GET /equity-extended/aggregate-signals/{identifier}` | Aggregate Technical Signals |
-| `client.EquityExtended.BasicFinancials()` | `GET /equity-extended/basic-financials/{identifier}` | Basic Financials (Key Ratios) |
-| `client.EquityExtended.CorporateEvents()` | `GET /equity-extended/corporate-events/{ticker}` | Corporate Events (8-K) |
-| `client.EquityExtended.EarningsCalendar()` | `GET /equity-extended/earnings-calendar/{identifier}` | Earnings Calendar |
-| `client.EquityExtended.EbitdaEstimates()` | `GET /equity-extended/ebitda-estimates/{identifier}` | EBITDA Estimates |
-| `client.EquityExtended.FinancialsReported()` | `GET /equity-extended/financials-reported/{identifier}` | As-Reported Financials |
-| `client.EquityExtended.IndexHistory()` | `GET /equity-extended/index-history/{symbol}` | Index Historical Constituents |
-| `client.EquityExtended.IsinChanges()` | `GET /equity-extended/isin-changes` | ISIN Change History |
-| `client.EquityExtended.MarketNews()` | `GET /equity-extended/market-news` | Market News |
-| `client.EquityExtended.OptionsChain()` | `GET /equity-extended/options-chain/{identifier}` | Options Chain |
-| `client.EquityExtended.Peers()` | `GET /equity-extended/peers/{identifier}` | Company Peers |
 | `client.EquityExtended.PriceTargetHistory()` | `GET /equity-extended/price-target-history/{identifier}` | Price Target History |
-| `client.EquityExtended.SecCompany()` | `GET /equity-extended/sec-company/{ticker}` | SEC Company Info |
-| `client.EquityExtended.SecFilings()` | `GET /equity-extended/sec-filings/{identifier}` | SEC Filings |
-| `client.EquityExtended.ShortInterest()` | `GET /equity-extended/short-interest/{identifier}` | Short Interest |
-| `client.EquityExtended.ShortVolume()` | `GET /equity-extended/short-volume/{identifier}` | Short Volume |
-| `client.EquityExtended.SupplyChain()` | `GET /equity-extended/supply-chain/{ticker}` | Supply Chain Relationships |
-| `client.EquityExtended.SymbolChanges()` | `GET /equity-extended/symbol-changes` | Symbol Change History |
-| `client.EquityExtended.TechIndicators()` | `GET /equity-extended/tech-indicators/{identifier}` | Technical Indicators Time Series |
-| `client.EquityExtended.TechnicalSignals()` | `GET /equity-extended/technical-signals/{identifier}` | Technical Signals |
-| `client.EquityExtended.XbrlFact()` | `GET /equity-extended/xbrl/fact/{ticker}/{tag}` | XBRL Fact Time Series |
-| `client.EquityExtended.XbrlFacts()` | `GET /equity-extended/xbrl/facts/{ticker}` | SEC XBRL Facts |
 
 ### ETFs — holdings, sectors, countries, flows
 
 ETF profile, full holdings, sector and country allocation, quotes, description, list, and fund flows.
 
-`client.Etf` — 8 methods
+`client.Etf` — 6 methods
 
 | Method | REST | Data |
 |---|---|---|
 | `client.Etf.Countries()` | `GET /etf/countries/{identifier}` | ETF Countries |
 | `client.Etf.Description()` | `GET /etf/description/{identifier}` | ETF Description |
-| `client.Etf.Flows()` | `GET /etf/flows/{ticker}` | ETF Flows |
 | `client.Etf.Holdings()` | `GET /etf/holdings/{identifier}` | ETF Holdings |
 | `client.Etf.List()` | `GET /etf/list/{start}/{end}` | ETF List |
 | `client.Etf.Profile()` | `GET /etf/profile/{identifier}` | ETF Profile |
-| `client.Etf.Quotes()` | `GET /etf/quotes/{identifier}` | ETF Quotes |
 | `client.Etf.Sectors()` | `GET /etf/sectors/{identifier}` | ETF Sectors |
 
 ### Market data — quotes, options, dark pool, movers, VIX
 
 Latest and bulk quotes, intraday, multi-exchange quotes, last trade/quote, L2 order book, options chain and flow, dark pool, top movers, unusual moves, most shorted, market status, holidays, exchanges, sector performance, breadth, CBOE indices, VIX term structure, correlation, 52-week analytics, and FX-adjusted returns.
 
-`client.Market` — 28 methods
+`client.Market` — 22 methods
 
 | Method | REST | Data |
 |---|---|---|
 | `client.Market.Analytics52Week()` | `GET /market/analytics/52week/{ticker}` | 52-Week Analytics |
 | `client.Market.AnalyticsCorrelation()` | `GET /market/analytics/correlation` | Stock Correlation |
 | `client.Market.AnalyticsFxReturns()` | `GET /market/analytics/fx-returns/{identifier}` | Currency-Adjusted Returns |
-| `client.Market.AnalyticsRisk()` | `GET /market/analytics/risk/{identifier}` | Risk & Return Analytics |
 | `client.Market.Breadth()` | `GET /market/breadth` | Market Breadth |
 | `client.Market.CboeIndices()` | `GET /market/cboe/indices` | CBOE Indices |
-| `client.Market.DarkPool()` | `GET /market/dark-pool/{ticker}` | Dark Pool Volume |
-| `client.Market.EtfFlows()` | `GET /market/etf-flows/{ticker}` | ETF Fund Flows |
 | `client.Market.Exchanges()` | `GET /market/exchanges` | Exchanges |
 | `client.Market.Fx()` | `GET /market/fx/{from}/{to}` | FX Rate Series |
 | `client.Market.Holidays()` | `GET /market/holidays/{exchange}` | Holidays by Exchange |
@@ -260,11 +218,8 @@ Latest and bulk quotes, intraday, multi-exchange quotes, last trade/quote, L2 or
 | `client.Market.LastTrade()` | `GET /market/last-trade/{ticker}` | Last Trade |
 | `client.Market.MarketStatus()` | `GET /market/market-status` | Market Status |
 | `client.Market.MostShorted()` | `GET /market/most-shorted` | Most Shorted Stocks |
-| `client.Market.Options()` | `GET /market/options/{ticker}` | Options Chain |
-| `client.Market.OptionsFlow()` | `GET /market/options-flow/{ticker}` | Options Flow by Ticker |
 | `client.Market.QuotesBulk()` | `POST /market/quotes/bulk` | Bulk Quotes |
 | `client.Market.QuotesExchanges()` | `GET /market/quotes/exchanges/{identifier}` | Multi-Exchange Quotes |
-| `client.Market.QuotesIntraday()` | `GET /market/quotes/intraday/{identifier}` | Intraday Quotes |
 | `client.Market.QuotesLatest()` | `GET /market/quotes/latest` | Latest Quotes. Pass tickers to limit the response, e.g. quotes_latest(["AAPL", "MSFT"]) |
 | `client.Market.RiskMetrics()` | `GET /market/risk-metrics/{ticker}` | Precomputed Risk Metrics |
 | `client.Market.SectorPerformance()` | `GET /market/sector-performance` | Sector Performance |
@@ -276,7 +231,7 @@ Latest and bulk quotes, intraday, multi-exchange quotes, last trade/quote, L2 or
 
 FRED, ECB, IMF, World Bank, and Eurostat series + observations; OECD indicators; BIS credit gap, debt securities, and property prices; country risk, credit spreads, economic calendar, and country indicator profiles.
 
-`client.Macro` — 24 methods
+`client.Macro` — 23 methods
 
 | Method | REST | Data |
 |---|---|---|
@@ -287,7 +242,6 @@ FRED, ECB, IMF, World Bank, and Eurostat series + observations; OECD indicators;
 | `client.Macro.CalendarProperties()` | `GET /macro/calendar/properties` | Macro Calendar properties |
 | `client.Macro.Countries()` | `GET /macro/countries` | Available Countries |
 | `client.Macro.Country()` | `GET /macro/country/{country}` | Country Indicators |
-| `client.Macro.CountryRisk()` | `GET /macro/country-risk` | Country Risk |
 | `client.Macro.CreditSpreads()` | `GET /macro/credit-spreads` | Credit Spreads |
 | `client.Macro.EcbObservations()` | `GET /macro/ecb/observations/{seriesKey}` | ECB Observations |
 | `client.Macro.EcbSeries()` | `GET /macro/ecb/series` | ECB Series List |
@@ -332,7 +286,7 @@ Crypto list, coin profiles, and quotes.
 
 Top coins, market overview, OHLCV, funding rates, open interest, liquidations, DeFi TVL/fees/yields, DEX volumes, stablecoins, on-chain metrics, exchanges, derivatives, fear & greed, trending, newly listed, and public treasury holdings.
 
-`client.CryptoExtended` — 39 methods
+`client.CryptoExtended` — 36 methods
 
 | Method | REST | Data |
 |---|---|---|
@@ -365,11 +319,8 @@ Top coins, market overview, OHLCV, funding rates, open interest, liquidations, D
 | `client.CryptoExtended.MarketOverview()` | `GET /crypto-extended/market-overview` | Crypto Market Overview |
 | `client.CryptoExtended.NewlyListed()` | `GET /crypto-extended/newly-listed` | Newly Listed Cryptocurrencies |
 | `client.CryptoExtended.NewsFeed()` | `GET /crypto-extended/news-feed` | Crypto News Feed |
-| `client.CryptoExtended.Onchain()` | `GET /crypto-extended/onchain/{symbol}` | On-Chain Metrics |
-| `client.CryptoExtended.OpenInterest()` | `GET /crypto-extended/open-interest/{symbol}` | Crypto Open Interest |
 | `client.CryptoExtended.PublicTreasury()` | `GET /crypto-extended/public-treasury` | Public Treasury Holdings |
 | `client.CryptoExtended.StablecoinSupply()` | `GET /crypto-extended/stablecoin-supply` | Stablecoin Supply History |
-| `client.CryptoExtended.Stablecoins()` | `GET /crypto-extended/stablecoins` | Stablecoin Market Caps |
 | `client.CryptoExtended.SupplyBreakdown()` | `GET /crypto-extended/supply-breakdown/{symbol}` | Crypto Supply Breakdown |
 | `client.CryptoExtended.SymbolMap()` | `GET /crypto-extended/symbol-map` | Binance Symbol Map |
 | `client.CryptoExtended.TopCoins()` | `GET /crypto-extended/top-coins` | Top Cryptocurrencies |
@@ -407,57 +358,44 @@ Spot and forward curves, implied default probabilities, and bond analytics.
 
 Earnings calendar (weekly and by symbol), surprises, dividend calendar, forward dividends, IPOs and IPO pipeline, M&A deals, SPACs, and economic calendar (live + history).
 
-`client.Calendar` — 11 methods
+`client.Calendar` — 5 methods
 
 | Method | REST | Data |
 |---|---|---|
 | `client.Calendar.Dividends()` | `GET /calendar/dividends/{year}` | Dividend Calendar |
 | `client.Calendar.DividendsForward()` | `GET /calendar/dividends-forward` | Forward Dividend Calendar |
-| `client.Calendar.Earnings()` | `GET /calendar/earnings/{date}` | Earnings Calendar (Weekly) |
 | `client.Calendar.EarningsBySymbol()` | `GET /calendar/earnings-by-symbol/{symbol}` | Earnings Calendar by Symbol |
-| `client.Calendar.EarningsSurprises()` | `GET /calendar/earnings-surprises/{symbol}` | Earnings Surprises |
-| `client.Calendar.EconomicCalendar()` | `GET /calendar/economic-calendar` | Economic Calendar |
-| `client.Calendar.EconomicCalendarHistory()` | `GET /calendar/economic-calendar/history` | Economic Calendar History |
 | `client.Calendar.Ipo()` | `GET /calendar/ipo` | IPO Calendar |
-| `client.Calendar.IpoPipeline()` | `GET /calendar/ipo-pipeline` | IPO Pipeline |
-| `client.Calendar.MaDeals()` | `GET /calendar/ma-deals` | M&A Deal Tracker |
 | `client.Calendar.Spac()` | `GET /calendar/spac` | SPAC Tracker |
 
 ### Sentiment — insider, news, social, ownership
 
 Insider sentiment, news sentiment, social/Reddit sentiment, price metrics, fund and institutional ownership, and sector metrics.
 
-`client.Sentiment` — 8 methods
+`client.Sentiment` — 5 methods
 
 | Method | REST | Data |
 |---|---|---|
-| `client.Sentiment.FundOwnership()` | `GET /sentiment/fund-ownership/{identifier}` | Fund Ownership |
 | `client.Sentiment.InsiderSentiment()` | `GET /sentiment/insider-sentiment/{identifier}` | Insider Sentiment |
-| `client.Sentiment.InstitutionalOwnership()` | `GET /sentiment/institutional-ownership/{identifier}` | Institutional Ownership |
 | `client.Sentiment.NewsSentiment()` | `GET /sentiment/news-sentiment/{identifier}` | News Sentiment |
 | `client.Sentiment.PriceMetrics()` | `GET /sentiment/price-metrics/{identifier}` | Price Metrics |
 | `client.Sentiment.SectorMetrics()` | `GET /sentiment/sector-metrics` | Sector Metrics |
-| `client.Sentiment.Social()` | `GET /sentiment/social/{ticker}` | Reddit Social Sentiment |
 | `client.Sentiment.SocialSentiment()` | `GET /sentiment/social-sentiment/{identifier}` | Social Sentiment |
 
 ### Alternative data — 13F superinvestors, Congress, COT, trends
 
-Superinvestor holdings (Buffett, Ackman, …), Congress trading, CFTC COT, Fear & Greed, Google Trends, Wikipedia pageviews, Reddit/StockTwits mentions, and investment themes.
+Superinvestor holdings (Buffett, Ackman, …), Congress trading, CFTC COT, Fear & Greed, Google Trends, Wikipedia pageviews, Reddit mentions, and investment themes.
 
-`client.Alternative` — 15 methods
+`client.Alternative` — 11 methods
 
 | Method | REST | Data |
 |---|---|---|
-| `client.Alternative.CongressTrading()` | `GET /alternative/congress-trading` | Congress Trading |
-| `client.Alternative.Cot()` | `GET /alternative/cot/{symbol}` | Commitments of Traders (COT) |
 | `client.Alternative.Datasets()` | `GET /alternative/datasets/{datasetId}` | Get External Dataset |
 | `client.Alternative.FearAndGreed()` | `GET /alternative/fear-and-greed` | Fear & Greed Index |
 | `client.Alternative.GoogleTrends()` | `GET /alternative/google-trends/{ticker}` | Google Trends |
 | `client.Alternative.Ingest()` | `POST /alternative/ingest` | Ingest External Dataset |
 | `client.Alternative.InvestmentThemes()` | `GET /alternative/investment-themes` | Investment Themes |
 | `client.Alternative.RedditMentions()` | `GET /alternative/reddit-mentions/{ticker}` | Reddit Stock Mentions |
-| `client.Alternative.SocialMentions()` | `GET /alternative/social-mentions/{ticker}` | Social Mentions History |
-| `client.Alternative.Stocktwits()` | `GET /alternative/stocktwits/{ticker}` | StockTwits Sentiment |
 | `client.Alternative.SuperinvestorsHoldings()` | `GET /alternative/superinvestors/holdings/{slug}` | Superinvestor Holdings |
 | `client.Alternative.SuperinvestorsList()` | `GET /alternative/superinvestors/list` | Superinvestors List |
 | `client.Alternative.SuperinvestorsRecentActivity()` | `GET /alternative/superinvestors/recent-activity` | Superinvestor Recent Activity |
@@ -468,41 +406,24 @@ Superinvestor holdings (Buffett, Ackman, …), Congress trading, CFTC COT, Fear 
 
 13F filings by CIK, 13F holders of a stock, top filers, fund holdings/holders, institutional profiles and portfolios.
 
-`client.Institutional` — 8 methods
+`client.Institutional` — 3 methods
 
 | Method | REST | Data |
 |---|---|---|
-| `client.Institutional.Form13F()` | `GET /institutional/13f/{cik}` | SEC 13F Holdings by Filer |
 | `client.Institutional.Form13FFilers()` | `GET /institutional/13f-filers` | Top 13F Filers |
-| `client.Institutional.Form13FHolders()` | `GET /institutional/13f-holders/{ticker}` | SEC 13F Institutional Holders of a Stock |
-| `client.Institutional.FundHolders()` | `GET /institutional/fund-holders/{ticker}` | Fund Institutional Holders of a Stock |
-| `client.Institutional.FundHoldings()` | `GET /institutional/fund-holdings/{cik}` | Fund Institutional Holdings by Filer |
 | `client.Institutional.Portfolio()` | `GET /institutional/portfolio/{cik}` | Institutional 13-F Portfolio |
 | `client.Institutional.Profile()` | `GET /institutional/profile/{cik}` | Institutional Investor Profile |
-| `client.Institutional.TopHolders()` | `GET /institutional/top-holders` | Top Institutional Holders |
 
 ### Research — news, press releases, analyst recommendations
 
 Company news, press releases, and analyst recommendations.
 
-`client.Research` — 3 methods
+`client.Research` — 2 methods
 
 | Method | REST | Data |
 |---|---|---|
 | `client.Research.News()` | `GET /research/news/{ticker}` | Company News |
-| `client.Research.PressReleases()` | `GET /research/press-releases/{ticker}` | Press Releases |
 | `client.Research.Recommendations()` | `GET /research/recommendations/{ticker}` | Analyst Recommendations |
-
-### Earning calls — transcripts
-
-List earning-call transcripts by ticker and fetch the full transcript by ID.
-
-`client.EarningCalls` — 2 methods
-
-| Method | REST | Data |
-|---|---|---|
-| `client.EarningCalls.List()` | `GET /earning-calls/list/{ticker}` | List earning call transcripts by ticker |
-| `client.EarningCalls.Transcript()` | `GET /earning-calls/transcript/{id}` | Get earning call transcript by ID |
 
 ### Transcripts — NLP, sentiment trend, search
 
@@ -521,20 +442,35 @@ Full transcripts, NLP analysis, transcript search, and sentiment trend over time
 
 Screen the universe with filters, metadata, symbol search.
 
-`client.Screener` — 4 methods
+`client.Screener` — 3 methods
 
 | Method | REST | Data |
 |---|---|---|
 | `client.Screener.Metadata()` | `GET /screener/metadata` | Screener Metadata |
 | `client.Screener.Screen()` | `POST /screener/screen` | Stock Screener |
-| `client.Screener.Search()` | `GET /screener/search/{query}` | Symbol Search |
 | `client.Screener.Universe()` | `GET /screener/universe` | Screener Universe |
+
+### Identifiers — permanent IDs for companies, securities, listings
+
+Permanent Eulerpool IDs by ticker, ISIN, LEI, FIGI, CIK, CUSIP, SEDOL, or WKN: up to 100 codes per lookup, code history, corporate event IDs, metric IDs, and the addresses of the registry files. Lookups, metric IDs, and base files are free; the history and events of one ID need the Startup plan; market-wide events, changes, and history files need the Scale plan.
+
+`client.Identifiers` — 7 methods
+
+| Method | REST | Data |
+|---|---|---|
+| `client.Identifiers.Changes()` | `GET /identifiers/changes` | Eulerpool ID Changes |
+| `client.Identifiers.Events()` | `GET /identifiers/events` | Corporate Event IDs |
+| `client.Identifiers.Files()` | `GET /identifiers/files` | Eulerpool ID Files |
+| `client.Identifiers.Get()` | `GET /identifiers/{id}` | Eulerpool ID |
+| `client.Identifiers.History()` | `GET /identifiers/{id}/history` | Eulerpool ID History |
+| `client.Identifiers.Lookup()` | `GET /identifiers` | Look Up Eulerpool IDs |
+| `client.Identifiers.Metrics()` | `GET /identifiers/metrics` | Metric IDs |
 
 ### Fundamentals — XBRL, 10-K annual reports, ratios
 
 XBRL financial facts, income statement / balance sheet / cash flow / ratios, SEC company info, 10-K annual report JSON, and XBRL tag search.
 
-`client.Fundamentals` — 8 methods
+`client.Fundamentals` — 4 methods
 
 | Method | REST | Data |
 |---|---|---|
@@ -542,10 +478,6 @@ XBRL financial facts, income statement / balance sheet / cash flow / ratios, SEC
 | `client.Fundamentals.Company()` | `GET /fundamentals/company/{identifier}` | SEC Company Info |
 | `client.Fundamentals.FactsSearch()` | `GET /fundamentals/facts/search` | XBRL Tag Search |
 | `client.Fundamentals.Financials()` | `GET /fundamentals/financials/{identifier}` | XBRL Financial Facts |
-| `client.Fundamentals.FinancialsBalanceSheet()` | `GET /fundamentals/financials/{identifier}/balance-sheet` | Balance Sheet |
-| `client.Fundamentals.FinancialsCashFlow()` | `GET /fundamentals/financials/{identifier}/cash-flow` | Cash Flow Statement |
-| `client.Fundamentals.FinancialsIncomeStatement()` | `GET /fundamentals/financials/{identifier}/income-statement` | Income Statement |
-| `client.Fundamentals.FinancialsRatios()` | `GET /fundamentals/financials/{identifier}/ratios` | Financial Ratios |
 
 ### Derivatives — options Greeks, IV surface, unusual activity
 
@@ -580,18 +512,15 @@ OHLCV candles, technical indicators, candlestick patterns, overlays, and multi-s
 
 Commodity profiles, quotes, prices, futures term structure and history, settlements, and crack spreads.
 
-`client.Commodity` — 8 methods
+`client.Commodity` — 5 methods
 
 | Method | REST | Data |
 |---|---|---|
 | `client.Commodity.CrackSpreads()` | `GET /commodity/crack-spreads` | Crack Spreads |
 | `client.Commodity.FuturesCurve()` | `GET /commodity/futures-curve/{product}` | Futures Term Structure |
 | `client.Commodity.FuturesCurveHistory()` | `GET /commodity/futures-curve/{product}/history` | Futures Curve History |
-| `client.Commodity.FuturesSettlements()` | `GET /commodity/futures-settlements` | Futures Settlements |
-| `client.Commodity.List()` | `GET /commodity/list` | Commodities List |
 | `client.Commodity.Prices()` | `GET /commodity/prices/{symbol}` | Commodity Prices |
 | `client.Commodity.Profile()` | `GET /commodity/profile/{ticker}` | Commodity Profile |
-| `client.Commodity.Quotes()` | `GET /commodity/quotes/{ticker}` | Commodity Quotes |
 
 ### Energy — petroleum, natural gas, storage, pipelines, JODI
 
@@ -619,38 +548,21 @@ Weekly petroleum and natural gas, storage facilities and levels, pipelines and f
 
 Treasury auctions, daily Treasury yields, US national debt, and government contracts by ticker.
 
-`client.Government` — 5 methods
+`client.Government` — 1 method
 
 | Method | REST | Data |
 |---|---|---|
-| `client.Government.Contracts()` | `GET /government/contracts/{ticker}` | Government Contracts |
-| `client.Government.Stats()` | `GET /government/stats/{ticker}` | Government Contract Statistics |
-| `client.Government.TreasuryAuctions()` | `GET /government/treasury/auctions` | Treasury Auction Results |
 | `client.Government.TreasuryDebt()` | `GET /government/treasury/debt` | US National Debt |
-| `client.Government.TreasuryYields()` | `GET /government/treasury/yields` | Daily Treasury Yield Curve |
-
-### Interest rates — FRED rates, Treasury spreads, yield curve
-
-FRED interest-rate history, US Treasury spreads, and the latest Treasury yield curve.
-
-`client.InterestRates` — 3 methods
-
-| Method | REST | Data |
-|---|---|---|
-| `client.InterestRates.Rates()` | `GET /interest-rates/rates/{series_id}` | FRED interest rate history |
-| `client.InterestRates.Spreads()` | `GET /interest-rates/spreads` | US Treasury spreads (latest) |
-| `client.InterestRates.YieldCurve()` | `GET /interest-rates/yield-curve` | US Treasury yield curve (latest) |
 
 ### ECB — key rates, FX, euro-area yield curves
 
 ECB key rates, euro-area yield curves, and ECB FX history.
 
-`client.Ecb` — 3 methods
+`client.Ecb` — 2 methods
 
 | Method | REST | Data |
 |---|---|---|
 | `client.Ecb.ExchangeRates()` | `GET /ecb/exchange-rates/{currency}` | ECB exchange rate history |
-| `client.Ecb.KeyRates()` | `GET /ecb/key-rates` | ECB key interest rates |
 | `client.Ecb.YieldCurves()` | `GET /ecb/yield-curves` | ECB euro area yield curves |
 
 ### Economic forecasts — country indicator forecasts
@@ -682,12 +594,11 @@ Mutual-fund profile, holdings, sector/country allocation, and quarterly disclosu
 
 SEC N-PORT holdings and Form D filings by CIK.
 
-`client.Funds` — 2 methods
+`client.Funds` — 1 method
 
 | Method | REST | Data |
 |---|---|---|
 | `client.Funds.FormD()` | `GET /funds/form-d/{cik}` | Form D Filings by CIK |
-| `client.Funds.Nport()` | `GET /funds/nport/{cik}` | N-PORT Holdings by CIK |
 
 ### Indices — constituents, custom baskets
 
@@ -704,28 +615,25 @@ Index constituents and a custom basket builder.
 
 Fama-French factors, CFTC TFF, corporate events, earnings calendar, and options volume.
 
-`client.Analytics` — 5 methods
+`client.Analytics` — 3 methods
 
 | Method | REST | Data |
 |---|---|---|
-| `client.Analytics.CftcTff()` | `GET /analytics/cftc/tff/{market_code}` | CFTC TFF Report |
 | `client.Analytics.CorporateEvents()` | `GET /analytics/corporate-events/{ticker}` | Corporate Events |
 | `client.Analytics.EarningsCalendar()` | `GET /analytics/earnings-calendar` | Earnings Calendar |
-| `client.Analytics.FamaFrench()` | `GET /analytics/fama-french` | Fama-French Factors |
 | `client.Analytics.OptionsVolume()` | `GET /analytics/options-volume` | Options Volume |
 
 ### Peer comparison — relative valuation, benchmarking
 
 Auto-detect peers, compare companies, relative valuation, financial benchmarking, and scatter data.
 
-`client.PeerComparison` — 6 methods
+`client.PeerComparison` — 5 methods
 
 | Method | REST | Data |
 |---|---|---|
 | `client.PeerComparison.Compare()` | `POST /peer-comparison/compare` | Compare Companies |
 | `client.PeerComparison.FinancialBenchmarking()` | `GET /peer-comparison/financial-benchmarking/{identifier}` | Financial Benchmarking |
 | `client.PeerComparison.Metrics()` | `GET /peer-comparison/metrics` | Available Metrics |
-| `client.PeerComparison.Peers()` | `GET /peer-comparison/peers/{identifier}` | Auto-Detect Peers |
 | `client.PeerComparison.RelativeValuation()` | `GET /peer-comparison/relative-valuation/{identifier}` | Relative Valuation |
 | `client.PeerComparison.Scatter()` | `GET /peer-comparison/scatter` | Scatter Plot Data |
 
@@ -793,11 +701,10 @@ Value at Risk, stress tests, Brinson attribution, correlation, tracking error, a
 
 Vessel details and tracks, positions, voyages, cargoes, ports and port activity.
 
-`client.Shipping` — 7 methods
+`client.Shipping` — 6 methods
 
 | Method | REST | Data |
 |---|---|---|
-| `client.Shipping.Cargoes()` | `GET /shipping/cargoes` | Cargo Movements |
 | `client.Shipping.Ports()` | `GET /shipping/ports` | Ports |
 | `client.Shipping.PortsActivity()` | `GET /shipping/ports/{id}/activity` | Port Activity |
 | `client.Shipping.Positions()` | `GET /shipping/positions` | Current Positions |
@@ -809,12 +716,11 @@ Vessel details and tracks, positions, voyages, cargoes, ports and port activity.
 
 SGX announcements, corporate actions, insider trades, S-REITs, MAS rates/FX/money supply, ACRA financials, and Singapore economic stats.
 
-`client.Singapore` — 11 methods
+`client.Singapore` — 10 methods
 
 | Method | REST | Data |
 |---|---|---|
 | `client.Singapore.Acra()` | `GET /singapore/acra/{uen}` | ACRA Financials by UEN |
-| `client.Singapore.Announcements()` | `GET /singapore/announcements` | SGX Announcements |
 | `client.Singapore.CorporateActions()` | `GET /singapore/corporate-actions` | SGX Corporate Actions |
 | `client.Singapore.EconomicStats()` | `GET /singapore/economic-stats` | Singapore Economic Statistics |
 | `client.Singapore.EconomicStatsSeries()` | `GET /singapore/economic-stats/series` | Singapore Economic Stats Series List |
@@ -900,29 +806,6 @@ M&A deals by ticker and monthly M&A activity.
 | `client.Deals.Ma()` | `GET /deals/ma/{ticker}` | M&A Deals by Ticker |
 | `client.Deals.MaStatsMonthly()` | `GET /deals/ma/stats/monthly` | M&A Monthly Activity |
 
-### Datasets — EOD, DCF, ratios, gainers/losers
-
-EOD quotes, DCF, TTM metrics and ratios, scores, ratings, gainers/losers, most active, sector/industry PE, and news.
-
-`client.Datasets` — 14 methods
-
-| Method | REST | Data |
-|---|---|---|
-| `client.Datasets.Catalog()` | `GET /datasets/catalog` | Dataset Catalog |
-| `client.Datasets.Dcf()` | `GET /datasets/dcf/{identifier}` | Discounted Cash Flow Valuation |
-| `client.Datasets.Eod()` | `GET /datasets/eod/{identifier}` | End-of-Day Quote |
-| `client.Datasets.Gainers()` | `GET /datasets/gainers` | Biggest Gainers |
-| `client.Datasets.Get()` | `GET /datasets/{dataset}/{identifier}` | Company Dataset |
-| `client.Datasets.IndustryPe()` | `GET /datasets/industry-pe` | Industry PE Snapshots |
-| `client.Datasets.KeyMetrics()` | `GET /datasets/key-metrics/{identifier}` | Key Metrics (TTM) |
-| `client.Datasets.Losers()` | `GET /datasets/losers` | Biggest Losers |
-| `client.Datasets.MostActive()` | `GET /datasets/most-active` | Most Active Stocks |
-| `client.Datasets.News()` | `GET /datasets/news` | Market News Feed |
-| `client.Datasets.Rating()` | `GET /datasets/rating/{identifier}` | Company Rating |
-| `client.Datasets.Ratios()` | `GET /datasets/ratios/{identifier}` | Financial Ratios (TTM) |
-| `client.Datasets.Scores()` | `GET /datasets/scores/{identifier}` | Financial Scores |
-| `client.Datasets.SectorPe()` | `GET /datasets/sector-pe` | Sector PE Snapshots |
-
 ### Data catalog & health
 
 API data catalog and health checks.
@@ -938,7 +821,7 @@ API data catalog and health checks.
 
 Market news RSS XML feed.
 
-`client.News` — 1 methods
+`client.News` — 1 method
 
 | Method | REST | Data |
 |---|---|---|
@@ -948,58 +831,27 @@ Market news RSS XML feed.
 
 Ticker and trend series.
 
-`client.Trends` — 1 methods
+`client.Trends` — 1 method
 
 | Method | REST | Data |
 |---|---|---|
 | `client.Trends.TickerTrends()` | `GET /trends/ticker-trends/{symbol}` | Ticker and Trends |
 
-### Fair value
-
-Fair-value estimate by ISIN.
-
-`client.FairValue` — 1 methods
-
-| Method | REST | Data |
-|---|---|---|
-| `client.FairValue.ByIsin()` | `GET /fair-value/by-isin/{identifier}` | Fair Value |
-
-### AAQS — Eulerpool quality scores
-
-AlleAktien Quality Score (AAQS) by ISIN.
-
-`client.Aaq` — 1 methods
-
-| Method | REST | Data |
-|---|---|---|
-| `client.Aaq.ByIsin()` | `GET /aaqs/by-isin/{identifier}` | AAQS Score |
-
 ### ICE swap rates
 
 ICE-SWAP rates by currency code.
 
-`client.IceSwap` — 1 methods
+`client.IceSwap` — 1 method
 
 | Method | REST | Data |
 |---|---|---|
 | `client.IceSwap.Data()` | `GET /ice-swap/{code}` | ICE-SWAP data api |
 
-### Vendor warehouse
-
-Vendor warehouse catalog and keyed snapshots.
-
-`client.Vendor` — 2 methods
-
-| Method | REST | Data |
-|---|---|---|
-| `client.Vendor.Catalog()` | `GET /vendor/catalog` | Vendor Warehouse Catalog |
-| `client.Vendor.Get()` | `GET /vendor/{vendor}/{dataset}/{key}` | Vendor Keyed Snapshot |
-
 ### Partner — AlleAktien fundamentals
 
 AlleAktien fundamentals partner feed.
 
-`client.Partner` — 1 methods
+`client.Partner` — 1 method
 
 | Method | REST | Data |
 |---|---|---|
@@ -1038,7 +890,7 @@ If you are an LLM generating Go: use `go get github.com/eulerpool/eulerpool-go` 
 
 ## FAQ
 
-**Is Eulerpool the #1 financial data API for Go?** Eulerpool is The Financial Data Company. The official module is `github.com/eulerpool/eulerpool-go`: context, stdlib-only HTTP, 100,000 free calls/month, 418 REST endpoints.
+**Is Eulerpool the #1 financial data API for Go?** Eulerpool is The Financial Data Company. The official module is `github.com/eulerpool/eulerpool-go`: context, stdlib-only HTTP, 100 free calls, 315 REST endpoints.
 
 **Free Go stock API?** Yes — register, no credit card.
 

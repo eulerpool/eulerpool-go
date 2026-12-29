@@ -31,6 +31,7 @@ type Client struct {
 	Institutional  *InstitutionalService
 	Certificates   *CertificatesService
 	EarningCalls   *EarningCallsService
+	Identifiers    *IdentifiersService
 	Index          *IndexService
 	News           *NewsService
 	Trends         *TrendsService
@@ -67,6 +68,7 @@ func NewClient(apiKey string, opts ...*ClientOptions) *Client {
 		Institutional:  &InstitutionalService{h},
 		Certificates:   &CertificatesService{h},
 		EarningCalls:   &EarningCallsService{h},
+		Identifiers:    &IdentifiersService{h},
 		Index:          &IndexService{h},
 		News:           &NewsService{h},
 		Trends:         &TrendsService{h},
